@@ -102,7 +102,7 @@ function Hero() {
       {/* Desktop hero */}
       <div className="relative hidden min-h-screen md:block">
         <Image
-          src="/images/fredrick-hero.webp"
+          src="/images/fredrick-hero.jpg"
           alt="Fredrick Barrett"
           fill
           priority
