@@ -6,45 +6,7 @@ import { projects } from "@/data/projects";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#080b0f] text-white">
-      <section className="relative min-h-screen overflow-hidden">
-        <Navbar />
-
-        <Image
-          src="/images/fredrick-hero.jpg"
-          alt="Fredrick Barrett"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-transparent to-transparent" />
-
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-8 pt-24">
-          <div className="max-w-xl">
-            <h1 className="mb-4 text-6xl font-bold tracking-tight md:text-7xl">
-              Fredrick <br /> Barrett
-            </h1>
-
-            <p className="mb-8 text-sm font-bold uppercase tracking-widest text-red-400">
-              Software Engineer · Builder · Problem Solver
-            </p>
-
-            <p className="mb-8 max-w-md text-lg leading-8 text-white/80">
-              I build products that solve real problems. I love clean design,
-              thoughtful architecture, and turning ideas into impact.
-            </p>
-
-            <a
-              href="#about"
-              className="inline-flex rounded-lg border border-red-400 px-6 py-3 font-semibold text-red-100 hover:bg-red-500/20"
-            >
-              Learn more about me →
-            </a>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section id="about" className="mx-auto max-w-7xl px-8 py-20">
         <div className="grid gap-10 md:grid-cols-[250px_1fr]">
@@ -84,12 +46,99 @@ export default function Home() {
         </div>
       </section>
 
-      <footer
-        id="contact"
-        className="mx-auto max-w-7xl border-t border-white/10 px-8 py-10 text-sm text-white/50"
-      >
-        © 2026 Fredrick Barrett. All rights reserved. Built with Next.js, TypeScript, and Tailwind.
+      <footer className="mx-auto max-w-7xl border-t border-white/10 px-8 py-10 text-sm text-white/50">
+        © 2026 Fredrick Barrett. All rights reserved.
       </footer>
     </main>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <Navbar />
+
+      {/* Mobile hero */}
+      <div className="md:hidden">
+        <div className="relative h-[58vh] min-h-[430px]">
+          <Image
+            src="/images/fredrick-hero.webp"
+            alt="Fredrick Barrett"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#080b0f]" />
+          <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-b from-transparent to-[#080b0f]" />
+        </div>
+
+        <div className="relative z-10 -mt-28 px-8 pb-16">
+          <h1 className="mb-4 text-6xl font-bold tracking-tight">
+            Fredrick
+            <br />
+            Barrett
+          </h1>
+
+          <p className="mb-6 text-xs font-bold uppercase tracking-[0.25em] text-red-400">
+            Software Engineer · Builder · Problem Solver
+          </p>
+
+          <p className="mb-8 text-lg leading-8 text-white/80">
+            I build products that solve real problems. I love clean design,
+            thoughtful architecture, and turning ideas into impact.
+          </p>
+
+          <a
+            href="#about"
+            className="inline-flex rounded-lg border border-red-400 px-6 py-3 font-semibold text-red-100 hover:bg-red-500/20"
+          >
+            Learn more about me →
+          </a>
+        </div>
+      </div>
+
+      {/* Desktop hero */}
+      <div className="relative hidden min-h-screen md:block">
+        <Image
+          src="/images/fredrick-hero.webp"
+          alt="Fredrick Barrett"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-transparent to-transparent" />
+
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-8 pt-24">
+          <div className="max-w-xl">
+            <h1 className="mb-4 text-7xl font-bold tracking-tight">
+              Fredrick
+              <br />
+              Barrett
+            </h1>
+
+            <p className="mb-8 text-sm font-bold uppercase tracking-widest text-red-400">
+              Software Engineer · Builder · Problem Solver
+            </p>
+
+            <p className="mb-8 max-w-md text-lg leading-8 text-white/80">
+              I build products that solve real problems. I love clean design,
+              thoughtful architecture, and turning ideas into impact.
+            </p>
+
+            <a
+              href="#about"
+              className="inline-flex rounded-lg border border-red-400 px-6 py-3 font-semibold text-red-100 hover:bg-red-500/20"
+            >
+              Learn more about me →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
