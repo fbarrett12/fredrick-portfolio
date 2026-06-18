@@ -62,7 +62,7 @@ function Hero() {
       <div className="md:hidden">
         <div className="relative h-[58vh] min-h-[430px]">
           <Image
-            src="/images/fredrick-hero.webp"
+            src="/images/fredrick-hero.jpg"
             alt="Fredrick Barrett"
             fill
             priority
